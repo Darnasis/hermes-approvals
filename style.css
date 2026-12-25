@@ -1,10 +1,14 @@
-body { margin: 0; font: 17px/1.5 system-ui, sans-serif; background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #111); }
-main { max-width: 28rem; margin: 0 auto; padding: 24px 20px; }
-h1 { font-size: 1.4rem; margin: 0 0 12px; }
-#ref { font: 700 2rem/1.2 ui-monospace, monospace; letter-spacing: .12em; margin: 20px 0; }
-label { display: block; margin: 20px 0; }
-input { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px; font: 1.3rem ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--tg-theme-hint-color, #888); border-radius: 10px; background: transparent; color: inherit; }
-button { display: block; width: 100%; min-height: 50px; margin-top: 12px; border: 0; border-radius: 12px; font: 600 1rem system-ui, sans-serif; background: var(--tg-theme-button-color, #0a6fd6); color: var(--tg-theme-button-text-color, #fff); }
-button.quiet { background: transparent; color: inherit; border: 1px solid var(--tg-theme-hint-color, #888); }
+body { margin: 0; font: 17px/1.5 system-ui, sans-serif; background: var(--tg-theme-secondary-bg-color, #f1f2f5); color: var(--tg-theme-text-color, #111); }
+main { max-width: 26rem; margin: 0 auto; padding: 28px 16px; text-align: center; }
+#icon { width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 24px; font-size: 38px; line-height: 76px; background: var(--tg-theme-bg-color, #fff); }
+h1 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+#message { margin: 0 auto; max-width: 20rem; color: var(--tg-theme-subtitle-text-color, var(--tg-theme-hint-color, #5b6470)); }
+#ref { font: 700 2rem/1.2 ui-monospace, monospace; letter-spacing: .14em; text-indent: .14em; margin: 24px 0; padding: 20px 0; border-radius: 18px; background: var(--tg-theme-bg-color, #fff); }
+label { display: block; margin: 24px 0; text-align: left; font-weight: 600; }
+input { display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 14px; font: 1.3rem ui-monospace, monospace; letter-spacing: .1em; text-align: center; text-transform: uppercase; border: 1px solid var(--tg-theme-hint-color, #888); border-radius: 14px; background: var(--tg-theme-bg-color, #fff); color: inherit; }
+button { display: block; width: 100%; min-height: 54px; margin-top: 12px; border: 0; border-radius: 16px; font: 600 1.05rem system-ui, sans-serif; background: var(--tg-theme-button-color, #0a6fd6); color: var(--tg-theme-button-text-color, #fff); }
+button.quiet { background: transparent; color: var(--tg-theme-destructive-text-color, #c62828); }
+button:active { opacity: .8; }
 button:disabled { opacity: .5; }
+#foot { margin: 28px 0 0; font-size: .82rem; color: var(--tg-theme-subtitle-text-color, var(--tg-theme-hint-color, #5b6470)); }
 [hidden] { display: none; }

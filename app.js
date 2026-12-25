@@ -12,7 +12,15 @@ const say = (text) => { $('message').textContent = text; };
 const call = (method, ...args) => new Promise((resolve) => bio[method](...args, (...r) => resolve(r)));
 const sign = async (key, text) => b64(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(text)));
 
+// What kind of request it is. Nothing about its contents is in the page address.
+const KINDS = {
+  send_email: ['✉️', 'Send this email?'], reply_email: ['↩️', 'Send this reply?'], calendar_change: ['🗓', 'Change your calendar?'],
+  site_login: ['🔑', 'Sign in to this website?'], site_fill: ['📝', 'Type this into the website?'], site_press: ['🌐', 'Press this button?'],
+  webchat_session: ['💬', 'Start this web chat?'], webchat_message: ['💬', 'Send this chat message?'],
+};
+
 function finish(data) {
+  tg.HapticFeedback?.notificationOccurred('success');
   tg.sendData(JSON.stringify(data)); // also closes this window
 }
 
@@ -51,10 +59,12 @@ function button(id, text, run) {
 
 async function main() {
   tg.ready();
+  tg.expand?.();
   if (!tg.isVersionAtLeast('7.2')) return say('Update Telegram, then try again.');
   if (!bio.isInited) await call('init');
   if (!bio.isBiometricAvailable) return say('Open this on your phone, with fingerprint or face unlock turned on.');
   if (query.get('mode') === 'enrol') {
+    $('icon').textContent = '🔐';
     $('title').textContent = 'Set up signing';
     say('This creates a signing key that stays on this phone. It replaces any earlier key.');
     $('code-row').hidden = false;
@@ -62,8 +72,10 @@ async function main() {
     $('no').hidden = true;
   } else {
     if (!bio.isBiometricTokenSaved) return say('This phone has no signing key yet. Run the enrol command on your PC.');
-    $('title').textContent = 'Approve this request?';
-    say('Check that this code matches the message in the chat, where the full details are.');
+    const [icon, title] = (Object.hasOwn(KINDS, query.get('k') ?? '') && KINDS[query.get('k')]) || ['🛡️', 'Approve this request?'];
+    $('icon').textContent = icon;
+    $('title').textContent = title;
+    say('The full details are in the chat. Check that this code matches.');
     $('ref').textContent = (query.get('d') ?? '').slice(0, 6).toUpperCase();
     $('ref').hidden = false;
     button('yes', 'Approve and sign', () => decide('approve'));
