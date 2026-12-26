@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Hermes list</title>
+<link rel="stylesheet" href="list.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="list.js" type="module"></script>
+</head>
+<body>
+<header>
+  <h1 id="title">Loading</h1>
+  <input id="search" type="search" placeholder="Search" aria-label="Search the list" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
+</header>
+<main id="list"></main>
+<footer id="bar" hidden>
+  <button id="send" type="button" disabled></button>
+</footer>
+</body>
+</html>
